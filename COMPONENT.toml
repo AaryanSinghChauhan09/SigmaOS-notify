@@ -1,0 +1,4 @@
+[component]
+name="SigmaOS-notify"
+tier=1
+language="rust"
