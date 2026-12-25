@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Desktop notification daemon, client spool, rules engine, and history store
+- **Description:** Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history
 - **Working State:** **Implemented — engine + CLI complete**
 - **Declared Maturity:** `Beta`
 - **Test Evidence:** 15 unit tests (model validation, rule matching/application, JSONL history with cap + corrupt-line tolerance, spool send/pending/finish, daemon poll/silent/corrupt/urgency paths); fmt/clippy clean; e2e verified: send×2 → daemon --once → popup fired for normal, silent rule recorded history-only, corrupt file quarantined to `failed/`
