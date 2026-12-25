@@ -4,17 +4,24 @@
 
 ## 1. Current Working Status
 
-- **Description:** Desktop notification component for SigmaOS — notification daemon, client API, and history
-- **Working State:** **Scaffold — seed implementation only**
-- **Component Metadata:** Name `SigmaOS-notify` · Version `0.1.0` · Tier `1`
-- **Declared Maturity:** `Scaffold`
-- **Test Evidence:** Inline unit tests in src/main.rs
-- **Next Milestone:** Real implementation
+- **Description:** Desktop notification daemon, client spool, rules engine, and history store
+- **Working State:** **Implemented — engine + CLI complete**
+- **Declared Maturity:** `Beta`
+- **Test Evidence:** 15 unit tests (model validation, rule matching/application, JSONL history with cap + corrupt-line tolerance, spool send/pending/finish, daemon poll/silent/corrupt/urgency paths); fmt/clippy clean; e2e verified: send×2 → daemon --once → popup fired for normal, silent rule recorded history-only, corrupt file quarantined to `failed/`
 - **Primary Language & Build:** `Rust` (`Cargo.toml`)
-- **CI Workflows:** `ci.yml`
 
-## 2. What's next
+## 2. Architecture
 
-- Replace the seed `S` start/stop stub in `src/main.rs` with the real
-  `notify implementation.
-- Add integration tests under `tests/` and wire `tools-sigmaos.sh check`.
+- `src/notification.rs` — spec-inspired model (`app_name`, `summary`, `body`, `urgency`, `timeout_ms`, `icon`, `category`, `actions`) + validation.
+- `src/rules.rs` — ordered `RuleSet`; case-insensitive substring filters on app/summary, exact urgency/category; first-match-wins timeout, sticky silent, script hooks.
+- `src/history.rs` — append-only JSONL store, newest-first reads, byte-heuristic compaction to cap, corrupt-tail tolerance.
+- `src/spool.rs` — filesystem transport: clients `send` atomically into `in/`; daemon `pending()`/`finish()` moves to `done/`/`failed/`; hidden tmp files excluded.
+- `src/daemon.rs` — `poll_once` pipeline: parse → validate → id-assign → rules → popup (`--popup` argv template) → script hooks → history → quarantine failures.
+- `src/main.rs` — `sigmaos-notify` CLI (`send`/`daemon`/`history`/`rules validate`).
+
+## 3. What's next
+
+- D-Bus `org.freedesktop.Notifications` binding (spec mapping is already 1:1-ready).
+- systemd user service + `/run/sigmaos/notify` tmpfiles rule for the ISO.
+- On-screen-display popup backend (layer-shell layer for the compositor) replacing the `--popup` command hook.
+- Notification actions/buttons callback channel back to the sending app.

@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-notify"
 tier = 1
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "Desktop notification component for SigmaOS — notification daemon, client API, and history"
@@ -12,6 +12,6 @@ provides = ["sigmaos-notify"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Inline unit tests in src/main.rs"
-next_milestone = "Real implementation"
+status = "Beta"
+test_evidence = "15 unit tests; cargo test green; e2e send/daemon/history verified"
+next_milestone = "D-Bus Notifications binding, OSD popup backend, systemd unit"

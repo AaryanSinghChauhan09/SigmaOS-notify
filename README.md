@@ -1,32 +1,66 @@
 # SigmaOS-notify
 
-Desktop notification component for SigmaOS — notification daemon, client API, and history
+Desktop notifications for SigmaOS — a daemon, client spool, dunst-style
+rules engine, and append-only history.
 
-- **Category:** System
-- **Engine:** component
-- **Tier:** 1
-- **Language:** Rust
-- **Provides:** sigmaos-notify
+Inspired by `dunst`, `mako`, and the freedesktop Desktop Notifications spec.
+Transport is a filesystem spool (`in/`/`done/`/`failed/`, atomic tmp+rename)
+until a D-Bus binding lands; the notification model already carries spec
+fields (`app_name`, `summary`, `urgency`, `timeout_ms`, `actions`) so a
+D-Bus frontend can map 1:1.
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## Commands
+
+```sh
+# client — enqueue a notification
+sigmaos-notify send --app firefox --summary "Download complete" \
+    --body "ubuntu.iso ready" --urgency normal --timeout 5000
+
+# daemon — poll the spool (run under systemd/your init)
+sigmaos-notify daemon --spool /run/sigmaos/notify \
+    --history /var/lib/sigmaos/notify/history.jsonl \
+    --rules /etc/sigmaos/notify/rules.json \
+    --popup 'notify-osd {app}: {summary}'
+
+# one-shot processing (scripts, tests)
+sigmaos-notify daemon --once --spool /tmp/spool --history /tmp/h.jsonl
+
+# history
+sigmaos-notify history --limit 20
+sigmaos-notify history --json
+
+# validate a rules file
+sigmaos-notify rules validate /etc/sigmaos/notify/rules.json
+```
+
+## Rules
+
+JSON `RuleSet`: ordered rules matching on `app`/`match_summary`
+(case-insensitive substrings), `urgency`, `category`. Effects: `timeout_ms`
+override (first match wins), `silent` (history-only, no popup), `script`
+(argv hook, best-effort, `{app}`/`{summary}`/`{body}` substituted).
+
+```json
+{"rules":[
+  {"app":"spam","silent":true},
+  {"urgency":"critical","timeout_ms":-1},
+  {"match_summary":"download","script":["paplay","/usr/share/sounds/done.oga"]}
+]}
+```
 
 ## Build & Test
 
 ```sh
 cargo build
-cargo test
-cargo clippy -- -D warnings
+cargo test            # 15 tests
+cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-## Contract
+- **Category:** System
+- **Language:** Rust
+- **License:** GPL-3.0-or-later
+- **Provides:** `sigmaos-notify`
 
-This component declares its interface in `COMPONENT.toml`:
-
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
-
-## License
-
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.
