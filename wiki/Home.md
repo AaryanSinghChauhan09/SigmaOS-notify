@@ -1,6 +1,6 @@
 # SigmaOS-notify
 
-Desktop notification component for SigmaOS — notification daemon, client API, and history
+Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history
 
 ## Overview
 

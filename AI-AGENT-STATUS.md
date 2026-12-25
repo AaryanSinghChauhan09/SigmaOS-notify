@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-notify
-- **Description:** Desktop notification component for SigmaOS — notification daemon, client API, and history
+- **Description:** Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history
 - **Implementation:** Rust — 7 source file(s), ~1125 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** no `tests/` dir · **CI workflows:** 1

@@ -4,7 +4,7 @@ tier = 1
 stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "Desktop notification component for SigmaOS — notification daemon, client API, and history"
+description = "Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history"
 upstream = []
 
 [contract]
