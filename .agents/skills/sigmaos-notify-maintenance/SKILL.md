@@ -1,6 +1,6 @@
 ---
 name: sigmaos-notify-maintenance
-description: " Maintain SigmaOS-notify (scaffold): notification daemon/client — currently a minimal Rust scaffold pending real implementation"
+description: " Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-notify."
 ---
 
 # SigmaOS-notify Maintenance & Parity Skill
@@ -9,23 +9,23 @@ Use this skill whenever modifying `SigmaOS-notify` code, manifests, tests, or do
 
 ## 1. Current Component Status (Observed)
 
-- **Component:** `SigmaOS-notify` · **Version:** `0.1.0` · **Language:** `Rust` · **Maturity:** `Scaffold` (placeholder struct + version-printing main; not yet a real implementation)
-- **Source Files:** 1 (~16 non-empty LOC) · **Dedicated Test Files:** 0
+- **Component:** `SigmaOS-notify` · **Version:** `0.1.0` · **Language:** `Rust` · **Maturity:** `Beta` (implemented engine; see STATUS.md)
+- **Source Files:** 7 (~1125 LOC) · **Dedicated Test Files:** unit tests in-module
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
-- **Contract:** `COMPONENT.toml` has no `[contract]` section yet — add `provides`/`depends_on` when real functionality lands
-- **Test Evidence:** `cargo test` (2-3 trivial unit tests)
+- **Contract:** `COMPONENT.toml` `[contract]` declares provides/depends_on
+- **Test Evidence:** 15 unit tests; e2e send/daemon/history verified
 
 ## 2. Source of Truth
 
 - `COMPONENT.toml`: component contract once implemented.
 - `AGENTS.md`: fleet rules (minimal variant — see SigmaOS-meta AGENTS.md for the full baseline).
-- Key source files: `src/main.rs` (currently the only source file)
+- Key source files: `src/lib.rs` + engine modules under `src/`
 
 ## 3. Domain Rules & Open-Source OS Parity (notification daemon/client)
 
 - **Competitor Parity Benchmarks (Internal Reference Only):** freedesktop notification spec, Dunst/Mako conventions, urgency levels, persistence policy
 - **SigmaOS Core Mandates:**
-  - **No Demo & No Stub:** this repo IS currently a scaffold — the first real task is replacing the placeholder with a working implementation; never add more stubs.
+  - **No Demo & No Stub:** the implementation is complete — extend it with real, tested features; never add stubs or placeholder logic.
   - **SigmaOS Identity Only:** never leak upstream/external project names into shipped code, comments, or UI. Maintain `GPL-3.0-or-later`.
   - **SOLID, GRASP & Systems Discipline:** Single Responsibility, Interface Segregation, Separation of Mechanism & Policy, Fail-Fast, Secure Defaults, DRY/KISS/YAGNI.
   - **Git & Security Hygiene:** single `main` branch (feature branches only for isolated tests, merged after passing), zero hardcoded secrets.
@@ -35,10 +35,9 @@ Use this skill whenever modifying `SigmaOS-notify` code, manifests, tests, or do
 
 ## 4. Known Gaps & Competitor Parity Checklist
 
-- [ ] Replace scaffold `S` struct / version-printing `main` with the real notification daemon/client implementation.
-- [ ] Add `[contract] provides`/`depends_on` to `COMPONENT.toml`; declare maturity honestly.
-- [ ] Add `tests/` integration coverage; flesh out `README.md` beyond the scaffold stub.
-- [ ] Register in `COMPONENTS.toml` (SigmaOS-meta) once implemented.
+- [ ] Next milestone: D-Bus Notifications binding, OSD popup backend, systemd unit.
+- [ ] Keep `COMPONENT.toml` maturity/test_evidence truthful as features land.
+- [ ] Extend AAA test coverage for each new engine module.
 
 ## 5. Mandatory Verification Gate
 
