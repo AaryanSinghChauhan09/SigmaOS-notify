@@ -1,4 +1,17 @@
 [component]
-name="SigmaOS-notify"
-tier=1
-language="rust"
+name = "SigmaOS-notify"
+tier = 1
+stability = "scaffold"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "Desktop notification component for SigmaOS — notification daemon, client API, and history"
+upstream = []
+
+[contract]
+provides = ["sigmaos-notify"]
+depends_on = []
+
+[maturity]
+status = "Scaffold"
+test_evidence = "Inline unit tests in src/main.rs"
+next_milestone = "Real implementation"
