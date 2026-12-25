@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 7 source file(s), ~1125 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: onboard component to fleet standard (manifest contract, license, status, interconnect) (2026-12-25)
-- **Working tree:** 11 uncommitted change(s)
+- **Last commit:** docs: correct wiki maturity status (2026-12-25)
+- **Working tree:** clean
 
 ## Connection status
 
@@ -26,9 +26,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## What's next
 
 - **Declared maturity:** `Beta`
-- **Next milestone:** Real implementation
-- **Test evidence:** Inline unit tests in src/main.rs
-- Declared next milestone: Real implementation
+- **Next milestone:** D-Bus Notifications binding, OSD popup backend, systemd unit
+- **Test evidence:** 15 unit tests; cargo test green; e2e send/daemon/history verified
+- Declared next milestone: D-Bus Notifications binding, OSD popup backend, systemd unit
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
