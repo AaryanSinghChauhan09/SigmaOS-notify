@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history
- Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history
+ SigmaOS component: Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
