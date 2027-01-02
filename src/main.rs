@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use sigmaos_notify::{
     daemon, history::History, notification::Notification, rules::RuleSet, spool::Spool, Urgency,
 };
