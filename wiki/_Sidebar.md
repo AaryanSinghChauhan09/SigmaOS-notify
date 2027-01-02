@@ -1,6 +1,7 @@
 ## SigmaOS-notify
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-notify — Development Plan
 - [notify_Wiki](notify_Wiki.md) — SigmaOS-notify Component Wiki
 
 ## Fleet
